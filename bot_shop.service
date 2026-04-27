@@ -1,0 +1,38 @@
+[Unit]
+Description=Bot Shop — Telegram Shop Bot
+After=network.target
+# Tự restart nếu crash
+StartLimitIntervalSec=60
+StartLimitBurst=5
+
+[Service]
+Type=simple
+User=botshop
+WorkingDirectory=/opt/bot_shop
+
+# Load .env trực tiếp vào environment
+EnvironmentFile=/opt/bot_shop/.env
+
+# Chạy với venv python, -u để không buffer stdout (log ngay lập tức)
+ExecStart=/opt/bot_shop/.venv/bin/python -u main.py
+
+# Tự restart sau 5s nếu crash (không restart nếu exit code 0)
+Restart=on-failure
+RestartSec=5s
+
+# Giới hạn tài nguyên (an toàn cho VPS 1GB)
+MemoryMax=200M
+CPUQuota=80%
+
+# Bảo mật
+NoNewPrivileges=true
+PrivateTmp=true
+
+# Log ra journald (xem bằng: journalctl -u bot_shop -f)
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=bot_shop
+
+[Install]
+WantedBy=multi-user.target
+

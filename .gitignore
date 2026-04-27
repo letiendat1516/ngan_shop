@@ -1,0 +1,14 @@
+.env
+*.db
+*.db-journal
+__pycache__/
+*.pyc
+.venv/
+venv/
+backups/
+.idea/
+*.log
+bot_stdout.log
+bot_stderr.log
+bot_state.pkl
+bot_live.log
